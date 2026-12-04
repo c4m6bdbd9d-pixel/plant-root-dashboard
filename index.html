@@ -1,13 +1,10 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>植物根系微生物数据库</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
-<body><header><div class="shell mast"><div><span class="symbol">✳</span> 植物根系微生物数据库</div><button id="logout" hidden>退出登录</button></div></header>
+<title>植物根系微生物数据库</title><link rel="stylesheet" href="./style.css"><script src="./app.js" defer></script></head>
+<body><header><div class="shell mast"><div><span class="symbol">✳</span> 植物根系微生物数据库</div></div></header>
 <main class="shell">
-<section id="login" hidden class="signin">
-<div class="intro"><span class="eyebrow">PLANT ROOT MICROBIOME</span><h1>植物根系<br>微生物数据库</h1><p>按宿主样本组查看细菌分类组成与丰度。</p></div>
-<form id="credentials"><h2>登录数据平台</h2><label>用户名<input name="user" autocomplete="username" required></label><label>密码<input name="password" type="password" autocomplete="current-password" required></label><button type="submit">登录</button><p id="login-message" role="status"></p></form>
-</section>
+
 <section id="dashboard" hidden>
 <div class="hero"><span class="eyebrow">PLANT ROOT MICROBIOME</span><h1>细菌分类与丰度</h1><p>按植物样本组浏览七级分类统计与丰度排名。</p></div>
 <div class="filters"><label for="group">植物样本组</label><select id="group"></select><span id="meta"></span></div>

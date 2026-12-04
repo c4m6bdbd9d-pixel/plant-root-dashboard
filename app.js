@@ -47,15 +47,7 @@ function render() {
 
 async function load() {
   try {
-    const response = await fetch("/api/summary");
-    if (response.status === 401) {
-      report = null;
-      $("ranking").replaceChildren();
-      $("dashboard").hidden = $("logout").hidden = true;
-      $("login").hidden = false;
-      $("status").textContent = "";
-      return;
-    }
+    const response = await fetch("./summary.json");
     if (!response.ok) throw new Error("Unavailable");
     report = await response.json();
     $("group").replaceChildren(...Object.keys(report.groups).map(key => {
@@ -64,50 +56,14 @@ async function load() {
       return option;
     }));
     $("source").textContent = "数据来源：" + report.source + " · " + number.format(report.rows) + " 条 ASV 记录";
-    $("login").hidden = true;
-    $("dashboard").hidden = $("logout").hidden = false;
     $("status").textContent = "";
     render();
   } catch {
-    $("logout").hidden = false;
     $("status").textContent = "无法读取统计数据，请刷新页面重试。";
   }
 }
 
 $("group").onchange = render;
-$("credentials").onsubmit = async event => {
-  event.preventDefault();
-  const form = event.currentTarget;
-  const submit = form.querySelector("button");
-  submit.disabled = true;
-  try {
-    const response = await fetch("/api/login", {
-      method:"POST", headers:{"Content-Type":"application/json"},
-      body:JSON.stringify(Object.fromEntries(new FormData(form)))
-    });
-    if (response.status === 401) {
-      $("login-message").textContent = "用户名或密码错误。";
-      return;
-    }
-    if (!response.ok) throw new Error("Login failed");
-    form.reset();
-    $("login-message").textContent = "";
-    await load();
-  } catch {
-    $("login-message").textContent = "登录请求失败，请重试。";
-  } finally {
-    submit.disabled = false;
-  }
-};
-$("logout").onclick = async () => {
-  try {
-    const response = await fetch("/api/logout", {method:"POST"});
-    if (!response.ok) throw new Error("Logout failed");
-    await load();
-  } catch {
-    $("status").textContent = "退出失败，请重试。";
-  }
-};
 $("download").onclick = () => {
   const key = $("group").value;
   const group = report.groups[key];
