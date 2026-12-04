@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>植物根系微生物数据库</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body><header><div class="shell mast"><div><span class="symbol">✳</span> 植物根系微生物数据库</div><button id="logout" hidden>退出登录</button></div></header>
+<main class="shell">
+<section id="login" hidden class="signin">
+<div class="intro"><span class="eyebrow">PLANT ROOT MICROBIOME</span><h1>植物根系<br>微生物数据库</h1><p>按宿主样本组查看细菌分类组成与丰度。</p></div>
+<form id="credentials"><h2>登录数据平台</h2><label>用户名<input name="user" autocomplete="username" required></label><label>密码<input name="password" type="password" autocomplete="current-password" required></label><button type="submit">登录</button><p id="login-message" role="status"></p></form>
+</section>
+<section id="dashboard" hidden>
+<div class="hero"><span class="eyebrow">PLANT ROOT MICROBIOME</span><h1>细菌分类与丰度</h1><p>按植物样本组浏览七级分类统计与丰度排名。</p></div>
+<div class="filters"><label for="group">植物样本组</label><select id="group"></select><span id="meta"></span></div>
+<div id="metrics" class="metrics" aria-label="分类数量"></div>
+<section class="panel">
+<div class="panel-title"><div><h2 id="ranking-title">丰度排名</h2><p id="coverage"></p></div><button id="download">下载当前排行 CSV</button></div>
+<div class="table-scroll"><table><thead><tr><th scope="col">排名</th><th scope="col">分类名称</th><th scope="col">Reads</th><th scope="col">相对丰度</th></tr></thead><tbody id="ranking"></tbody></table></div>
+</section>
+<details class="panel methods"><summary>统计口径与样本信息</summary><p>同一采样地、样地编号与植物代码的重复样本合并统计。植物以工作簿中的代码显示。</p><p>仅统计丰度大于 0 的已注释分类。未定级、未分类、未培养及未知注释不参与对应层级排行。相对丰度以所选样本的全部 Reads 为分母，包含未注释 Reads。</p><p id="source"></p><p id="samples"></p></details>
+</section><p id="status" role="status">正在加载…</p></main></body></html>
+
